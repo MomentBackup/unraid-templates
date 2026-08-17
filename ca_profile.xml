@@ -1,0 +1,19 @@
+<CommunityApplications>
+  <Profile>
+MomentBackup publishes the Unraid template for **MomentBackup Hub**, the private
+overview of MomentBackup protection that runs on your own server.
+
+The Hub shows whether each computer is protected, warns when backups stop, and
+relays signed hub commands. It stores no backup data. It starts in
+heartbeat-reporting mode and keeps its identity and history under `/data`.
+
+Setup guide: https://momentbackup.com/hub/
+Support: https://momentbackup.com/support/
+
+This repository holds catalog metadata only. The container image
+`ghcr.io/momentbackup/momentbackup-hub` is proprietary software from
+Watari Labs Pty Ltd.
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/MomentBackup/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://momentbackup.com/hub/</WebPage>
+</CommunityApplications>

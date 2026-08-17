@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>MomentBackup-Hub</Name>
+  <Repository>ghcr.io/momentbackup/momentbackup-hub:1.0</Repository>
+  <Registry>https://github.com/MomentBackup/momentbackup-hub/pkgs/container/momentbackup-hub</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://momentbackup.com/support/</Support>
+  <Project>https://momentbackup.com/hub/</Project>
+  <TemplateURL>https://raw.githubusercontent.com/MomentBackup/unraid-templates/main/templates/momentbackup-hub.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/MomentBackup/unraid-templates/main/README.md</ReadMe>
+  <Icon>https://raw.githubusercontent.com/MomentBackup/unraid-templates/main/icons/momentbackup-hub-256.png</Icon>
+  <Overview>A private overview of MomentBackup protection. The Hub stores no backup data and starts in heartbeat-reporting mode.</Overview>
+  <Description>MomentBackup Hub shows whether each computer is protected, warns when backups stop, and relays signed hub commands. It stores its identity and history under /data. Back up that folder before changing or removing the container.</Description>
+  <Category>Tools:Utilities</Category>
+  <ExtraSearchTerms>momentbackup backup monitoring recovery heartbeat</ExtraSearchTerms>
+  <License>Proprietary</License>
+  <Requires>Set Hub HTTPS address to this server's IP address before the first start.</Requires>
+  <Changes>
+### 1.0.6
+- First Community Applications entry for MomentBackup Hub.
+- Runs the moving `1.0` tag of `ghcr.io/momentbackup/momentbackup-hub`, published for linux/amd64 and linux/arm64.
+</Changes>
+  <Date>2026-08-17</Date>
+  <MinVer>6.12</MinVer>
+  <Screenshot>https://momentbackup.com/app/hub-dashboard.webp</Screenshot>
+  <WebUI>https://[IP]:[PORT:8675]/</WebUI>
+  <Config Name="Hub data" Target="/data" Default="/mnt/user/appdata/momentbackup-hub" Mode="rw" Description="The Hub identity, accounts, machine trust, notification queue, and audit history. Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/momentbackup-hub</Config>
+  <Config Name="Hub HTTPS port" Target="8675" Default="8675" Mode="tcp" Description="The private HTTPS dashboard and machine-reporting port." Type="Port" Display="always" Required="true" Mask="false">8675</Config>
+  <Config Name="Hub HTTPS address" Target="MBHUB_PUBLIC_URL" Default="https://REPLACE-WITH-UNRAID-IP:8675" Mode="" Description="The exact HTTPS origin every computer uses. Replace this placeholder with this server's IP address before first start. An IP is the safest choice: it needs no name resolution, so it works from every computer and from inside the Hub container, which has no mDNS resolver and cannot resolve a .local name at all — the container health check asks this address for the Hub's readiness, so a name the container cannot resolve makes a working Hub report as unhealthy. Changing this later requires enrolling every computer again." Type="Variable" Display="always" Required="true" Mask="false">https://REPLACE-WITH-UNRAID-IP:8675</Config>
+  <Config Name="Machine reporting" Target="MBHUB_HEARTBEAT" Default="on" Mode="" Description="Allow enrolled MomentBackup apps to report their status." Type="Variable" Display="advanced-hide" Required="true" Mask="false">on</Config>
+  <Config Name="Backup scan folders" Target="MBHUB_SCAN_PATHS" Default="" Mode="" Description="Empty means heartbeat mode. Add only container paths to read-only backup mounts if you deliberately configure disk scanning." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Private TLS" Target="MBHUB_TLS" Default="self-signed" Mode="" Description="The Hub creates a private certificate that each enrolled MomentBackup app pins." Type="Variable" Display="advanced-hide" Required="true" Mask="false">self-signed</Config>
+  <Config Name="Time zone" Target="TZ" Default="Etc/UTC" Mode="" Description="The time zone used for dates shown to the owner." Type="Variable" Display="always" Required="true" Mask="false">Etc/UTC</Config>
+</Container>
