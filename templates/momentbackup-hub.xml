@@ -24,7 +24,6 @@
 - Runs the moving `1.0` tag of `ghcr.io/momentbackup/momentbackup-hub`, published for linux/amd64 and linux/arm64.
 </Changes>
   <Date>2026-08-17</Date>
-  <Screenshot>https://momentbackup.com/app/hub-dashboard.webp</Screenshot>
   <WebUI>https://[IP]:[PORT:8675]/</WebUI>
   <Config Name="Hub data" Target="/data" Default="/mnt/user/appdata/momentbackup-hub" Mode="rw" Description="The Hub identity, accounts, machine trust, notification queue, and audit history. Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/momentbackup-hub</Config>
   <Config Name="Hub HTTPS port" Target="8675" Default="8675" Mode="tcp" Description="The private HTTPS dashboard and machine-reporting port." Type="Port" Display="always" Required="true" Mask="false">8675</Config>
